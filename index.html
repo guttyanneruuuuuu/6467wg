@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8fbff" />
+    <meta name="description" content="TAIMAN 3D: スマホ縦画面向けの軽量3Dオンライン1vs1/AI対戦ゲーム" />
+    <title>TAIMAN 3D Arena</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f8fbff'/%3E%3Ccircle cx='22' cy='34' r='12' fill='%232477ff'/%3E%3Ccircle cx='42' cy='28' r='12' fill='%23ff4b5f'/%3E%3Cpath d='M18 48 L46 16' stroke='%23102033' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <section id="boot" class="panel boot-panel">
+        <p class="eyebrow">Bright 3D Duel Arena</p>
+        <h1>TAIMAN 3D</h1>
+        <p class="lead">縦画面の左で移動、右上で視点操作、右下で攻撃。2分で終わる、軽い3Dタイマン。</p>
+
+        <div class="mode-grid">
+          <button class="mode-card primary" data-mode="bot">
+            <span>AI Bot対戦</span>
+            <small>すぐ遊ぶ / バランス確認用</small>
+          </button>
+          <button class="mode-card" data-mode="quick">
+            <span>オンライン自動対戦</span>
+            <small>最大4人ロビー対応</small>
+          </button>
+          <button class="mode-card" data-mode="pass">
+            <span>合言葉対戦</span>
+            <small>友達と同じ合言葉を入力</small>
+          </button>
+        </div>
+
+        <label class="field">
+          <span>合言葉 / ルーム名</span>
+          <input id="roomCode" maxlength="24" autocomplete="off" placeholder="例: sora-blue" />
+        </label>
+
+        <div class="characters" id="characterSelect"></div>
+
+        <button id="startBtn" class="start">このキャラで開始</button>
+        <p id="netStatus" class="status">AI Bot対戦を選ぶとネットなしで遊べます。</p>
+      </section>
+
+      <header id="hud" class="hud hidden">
+        <div class="team me"><b id="myName">YOU</b><meter id="myHp" min="0" max="100" value="100"></meter></div>
+        <div class="timer"><span id="timeLeft">2:00</span><small id="modeLabel">AI</small></div>
+        <div class="team foe"><b id="enemyName">RIVAL</b><meter id="enemyHp" min="0" max="100" value="100"></meter></div>
+      </header>
+
+      <aside id="tips" class="tips hidden"></aside>
+
+      <div id="topTouch" class="top-touch hidden"><span>上半分ドラッグで視点 / エイム</span></div>
+      <div id="moveStick" class="stick hidden"><div></div><span>MOVE</span></div>
+      <div id="aimStick" class="stick aim hidden"><div></div><span>AIM</span></div>
+      <button id="attackBtn" class="action attack hidden">攻撃</button>
+      <button id="skillBtn" class="action skill hidden">3D技</button>
+      <button id="dodgeBtn" class="action dodge hidden">回避</button>
+      <button id="jumpBtn" class="action jump hidden">跳ぶ</button>
+
+      <section id="result" class="panel result hidden">
+        <h2 id="resultTitle">Result</h2>
+        <p id="resultText"></p>
+        <button id="againBtn" class="start">もう一回</button>
+        <button id="menuBtn" class="ghost">キャラ選択へ</button>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
