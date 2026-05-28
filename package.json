@@ -1,0 +1,11 @@
+{
+  "name": "taiman-3d-arena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "test": "node --check src/game.js"
+  },
+  "description": "Lightweight portrait-first 3D online 1v1/AI arena game for GitHub Pages"
+}
